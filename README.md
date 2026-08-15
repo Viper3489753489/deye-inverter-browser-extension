@@ -6,6 +6,13 @@ timer to your [Deye Cloud](https://www.deyecloud.com) solar station page.
 By default it takes the place of the **"CO2 Displaced"** card on the Overview tab;
 it can also be shown as a draggable floating panel.
 
+![The Battery Timer widget on the station page](documentation/extension.png)
+
+At a glance: how long until the battery is full (or down to your cutoff), the
+current SOC and battery power, whether it's charging or discharging, and the rate
+of change in % per hour. The footer line carries the timestamp of the data and the
+battery voltage, so you can tell how fresh the reading is.
+
 ---
 
 ## Installing it in your browser
@@ -100,6 +107,14 @@ It reads the same data API the page itself uses —
 `GET /maintain-s/station/display/?stationId=<id>`, authorised with the Bearer token
 already in the site's `localStorage`. Nothing is sent anywhere else; the extension
 only has permission to touch `deyecloud.com`.
+
+That's the same information behind the station's own Flow Graph:
+
+![The Deye Cloud flow graph the extension reads its data from](documentation/base.png)
+
+The battery tile here reads **88%** at **-9.19 kW** — negative meaning power is
+flowing *into* the battery. The extension turns exactly that into the
+"40m until full" reading in the screenshot above.
 
 **Estimate** = remaining % ÷ rate, where rate = |power| ÷ usable capacity. Charging
 counts down to 100%, discharging counts down to your cutoff. The footer shows the

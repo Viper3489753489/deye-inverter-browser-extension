@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Deye Battery Timer — Settings</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+           max-width: 470px; margin: 28px auto; padding: 0 18px; color: #1f2733; }
+    h1 { font-size: 19px; }
+    p.intro { color: #6b7785; font-size: 13px; }
+    .row { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+    .hint { font-weight: 400; color: #6b7785; font-size: 12px; margin-top: 3px; }
+    input[type=number] { width: 120px; padding: 6px 8px; border: 1px solid #cdd5e0; border-radius: 7px; font-size: 14px; }
+    .chk { display: flex; align-items: center; gap: 8px; }
+    .chk input { width: 16px; height: 16px; }
+    button { margin-top: 14px; background: #2f6ce0; color: #fff; border: none;
+             padding: 9px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+    button:hover { background: #2559bf; }
+    #saved { color: #1aa179; font-size: 13px; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Deye Battery Timer</h1>
+  <p class="intro">Reads the station data API (battery SOC, power and charge/discharge status) directly, the same data the page's flow graph uses.</p>
+
+  <div class="row">
+    <label>Usable battery capacity (kWh)</label>
+    <input type="number" id="cap" step="0.1" min="0.1" />
+    <div class="hint">Energy available between full and your cutoff. 64 kWh raw × 80% DoD = 51.2 kWh.</div>
+  </div>
+
+  <div class="row">
+    <label>Cutoff / shut-off level (%)</label>
+    <input type="number" id="cutoff" step="1" min="0" max="99" />
+    <div class="hint">The discharge timer counts down to this level (your system shuts off here).</div>
+  </div>
+
+  <div class="row">
+    <label>Refresh interval (seconds)</label>
+    <input type="number" id="poll" step="1" min="10" max="600" />
+    <div class="hint">How often to poll the API. 30 s is plenty — the inverter only reports new values every few minutes.</div>
+  </div>
+
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="sync" /> Also refresh the page's flow graph each cycle</label>
+    <div class="hint">Clicks the page's own Refresh button when polling, so the flow graph and cards show the same up-to-date numbers as the timer.</div>
+  </div>
+
+  <div class="row">
+    <label>Where to show it</label>
+    <select id="mode">
+      <option value="embed">In place of the "CO2 Displaced" card</option>
+      <option value="float">Floating card (top-right, draggable)</option>
+    </select>
+    <div class="hint">Embedded replaces the CO2 box on the overview; floating is a movable panel.</div>
+  </div>
+
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="show" /> Show the on-page widget</label>
+  </div>
+
+  <button id="save">Save</button><span id="saved"></span>
+  <script src="options.js"></script>
+</body>
+</html>

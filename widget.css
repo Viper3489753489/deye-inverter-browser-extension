@@ -1,0 +1,63 @@
+#deye-bt-widget, #deye-bt-widget * { box-sizing: border-box; }
+#deye-bt-widget {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1f2733;
+  font-size: 13px;
+}
+
+/* ---- shared bits ---- */
+#deye-bt-widget .dbt-head { display: flex; align-items: center; gap: 6px; }
+#deye-bt-widget .dbt-dot { width: 8px; height: 8px; border-radius: 50%; background: #cfe0ff; flex: none; }
+#deye-bt-widget.dbt-charging .dbt-dot { background: #38d39f; box-shadow: 0 0 6px #38d39f; }
+#deye-bt-widget.dbt-discharging .dbt-dot { background: #ffb020; box-shadow: 0 0 6px #ffb020; }
+#deye-bt-widget .dbt-title { font-weight: 600; }
+#deye-bt-widget .dbt-spacer { flex: 1; }
+#deye-bt-widget .dbt-btn { border: none; cursor: pointer; width: 20px; height: 20px; line-height: 18px; border-radius: 5px; font-size: 13px; padding: 0; }
+#deye-bt-widget .dbt-btn.dbt-spin { animation: dbt-rot .8s linear infinite; }
+@keyframes dbt-rot { to { transform: rotate(360deg); } }
+
+#deye-bt-widget .dbt-eta-label { font-size: 11px; color: #6b7785; text-transform: uppercase; letter-spacing: .04em; }
+#deye-bt-widget .dbt-eta { font-size: 26px; font-weight: 700; line-height: 1.12; margin-top: 2px; }
+#deye-bt-widget.dbt-charging .dbt-eta { color: #1aa179; }
+#deye-bt-widget.dbt-discharging .dbt-eta { color: #d98300; }
+#deye-bt-widget .dbt-at { font-size: 12px; color: #6b7785; margin-top: 1px; min-height: 14px; }
+#deye-bt-widget .dbt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+#deye-bt-widget .dbt-grid > div { display: flex; flex-direction: column; }
+#deye-bt-widget .dbt-k { font-size: 10px; color: #93a0b0; text-transform: uppercase; letter-spacing: .03em; }
+#deye-bt-widget .dbt-v { font-size: 14px; font-weight: 600; color: #1f2733; }
+#deye-bt-widget .dbt-foot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#deye-bt-widget .dbt-updated, #deye-bt-widget .dbt-note { font-size: 11px; color: #93a0b0; }
+
+/* ---- EMBEDDED (in place of the CO2 card) ---- */
+#deye-bt-widget.dbt-embed { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 4px 2px; }
+#deye-bt-widget.dbt-embed .dbt-head { margin-bottom: 6px; }
+#deye-bt-widget.dbt-embed .dbt-title { color: #2f6ce0; font-size: 13px; }
+#deye-bt-widget.dbt-embed .dbt-btn { background: #eef2f8; color: #5a6b80; }
+#deye-bt-widget.dbt-embed .dbt-btn:hover { background: #e1e8f2; color: #2f6ce0; }
+#deye-bt-widget.dbt-embed .dbt-body { display: flex; flex-direction: row; align-items: center; gap: 22px; }
+#deye-bt-widget.dbt-embed .dbt-main { flex: none; min-width: 150px; }
+#deye-bt-widget.dbt-embed .dbt-stats { flex: 1; min-width: 200px; }
+#deye-bt-widget.dbt-embed .dbt-foot { margin-top: 8px; }
+
+/* ---- FLOATING (fallback / opt-in) ---- */
+#deye-bt-widget.dbt-float {
+  position: fixed; top: 90px; right: 24px; z-index: 2147483647;
+  width: 250px; background: #fff; border: 1px solid #e3e8ef; border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(20,40,80,.16); overflow: hidden;
+}
+#deye-bt-widget.dbt-float .dbt-head { background: #2f6ce0; color: #fff; padding: 8px 10px; cursor: move; user-select: none; }
+#deye-bt-widget.dbt-float .dbt-btn { background: rgba(255,255,255,.18); color: #fff; }
+#deye-bt-widget.dbt-float .dbt-btn:hover { background: rgba(255,255,255,.34); }
+#deye-bt-widget.dbt-float .dbt-body { padding: 12px; }
+#deye-bt-widget.dbt-float .dbt-stats { margin-top: 11px; padding-top: 10px; border-top: 1px solid #eef1f6; }
+#deye-bt-widget.dbt-float .dbt-foot { margin-top: 9px; }
+#deye-bt-widget.dbt-float.dbt-collapsed .dbt-body { display: none; }
+
+/* Dark-mode tweaks apply ONLY to the floating panel (it has its own dark
+   surface). The embedded panel always lives on the page's light card, so its
+   text stays dark for contrast regardless of the OS theme. */
+@media (prefers-color-scheme: dark) {
+  #deye-bt-widget.dbt-float { color: #e7ecf3; background: #1c2330; border-color: #2c3647; }
+  #deye-bt-widget.dbt-float .dbt-v { color: #e7ecf3; }
+  #deye-bt-widget.dbt-float .dbt-stats { border-top-color: #2c3647; }
+}
